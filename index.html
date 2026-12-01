@@ -81,12 +81,13 @@ section::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:1
   background:linear-gradient(135deg,var(--paper) 50%,transparent 50%) 0 0/14px 14px,linear-gradient(225deg,var(--paper) 50%,transparent 50%) 0 0/14px 14px}
 section.cardred{transform:rotate(.6deg);
   background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgba(70,110,160,.16) 31px 32px),linear-gradient(90deg,transparent 0 34px,rgba(168,52,44,.35) 34px 36px,transparent 36px);}
-section.cardred h2,section.cardred form,section.cardred .tagwrap,section.cardred p,section.cardred .reveal-actions{margin-left:22px}
+section.cardred h2,section.cardred form,section.cardred .tagwrap,section.cardred p,section.cardred .reveal-actions,section.cardred ul.people{margin-left:22px}
 section.cardgreen{transform:rotate(-.7deg);background-color:var(--paper2)}
 section > .tape.c{top:-15px;left:50%;margin-left:-59px;transform:rotate(-3deg)}
 label{display:block;font-family:"Special Elite","Courier New",monospace;font-size:.95rem;margin:0 0 6px}
 input{width:100%;font:inherit;font-size:1.05rem;color:var(--ink);background:transparent;border:0;border-bottom:2px dashed var(--muted);border-radius:0;padding:8px 2px;margin-bottom:18px}
 input:focus-visible{outline:none;border-bottom-color:var(--red);border-bottom-style:solid}
+input:disabled{opacity:.65;cursor:not-allowed}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 button{font:inherit;font-family:"Special Elite","Courier New",monospace;font-size:1rem;border:0;border-radius:3px;padding:11px 20px;cursor:pointer;background:var(--red);color:var(--red-ink);
   box-shadow:0 2px 0 rgba(0,0,0,.2);transform:rotate(-1deg)}
@@ -96,19 +97,16 @@ button.green{background:var(--green);color:var(--green-ink)}
 button:disabled{opacity:.5;cursor:not-allowed}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .note{font-size:.92rem;color:var(--muted);margin:10px 0 0}
-#loading,#offline{font-family:"Special Elite","Courier New",monospace;color:var(--ink)}
 .status{font-family:"Special Elite","Courier New",monospace;font-size:.92rem;margin-top:10px;min-height:1.2em}
 .status.err{color:var(--danger)} .status.ok{color:var(--ok)}
 ul.people{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
-ul.people li{display:flex;align-items:center;gap:6px;font-family:"Special Elite","Courier New",monospace;background:var(--paper);color:var(--ink);padding:6px 8px 6px 14px;font-size:1rem;
+ul.people li{display:flex;align-items:center;gap:6px;font-family:"Special Elite","Courier New",monospace;background:var(--paper);color:var(--ink);padding:6px 14px;font-size:1rem;
   box-shadow:0 1px 3px rgba(40,20,5,.22);transform:rotate(-1.5deg)}
 ul.people li:nth-child(even){transform:rotate(1.3deg);background:var(--tag)}
 ul.people li:nth-child(3n){transform:rotate(-.4deg)}
 ul.people li::before{content:"✶";color:var(--red);font-size:.85rem}
 ul.people li:nth-child(even)::before{color:var(--green)}
 ul.people li.me{outline:2px solid var(--red);outline-offset:1px}
-ul.people li button{padding:0 8px;line-height:1.6;background:transparent;color:var(--muted);border:0;border-radius:2px;font-size:1rem;box-shadow:none;transform:none}
-ul.people li:not(:has(button)){padding-right:14px}
 .empty{font-family:"Special Elite","Courier New",monospace;color:var(--muted);margin:0}
 
 /* gift tag */
@@ -121,7 +119,6 @@ ul.people li:not(:has(button)){padding-right:14px}
 .tag .who{font-family:"Pinyon Script","Snell Roundhand",cursive;font-size:clamp(2.4rem,8vw,3.2rem);line-height:1.05;margin-top:4px;word-break:break-word}
 .tag.hidden .who{filter:blur(12px);user-select:none}
 .reveal-actions{display:flex;justify-content:center;margin-top:16px}
-.admin{border-style:dashed}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 @media (max-width:480px){.grid2{grid-template-columns:1fr}}
 [hidden]{display:none!important}
@@ -161,15 +158,14 @@ dialog.zoom .x{position:absolute;top:-14px;right:-6px;width:40px;height:40px;pad
 .vs-banner svg{display:block;width:100%;height:auto}
 @media (max-width:1040px){.vs-banner{margin:-30px auto 6px}}
 @media (max-width:560px){.sheet .stamp{right:-6px!important;width:78px!important}.sheet .holly{left:-10px!important;width:96px!important}.sheet{padding-top:52px}}
-textarea{width:100%;font:inherit;font-family:"Special Elite","Courier New",monospace;font-size:1.05rem;line-height:32px;color:var(--ink);background:transparent;border:1.5px dashed var(--muted);border-radius:2px;padding:0 8px;margin-bottom:18px;resize:vertical}
-textarea:focus-visible{outline:none;border-color:var(--red);border-style:solid}
 ul.links{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 ul.links li{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--paper);padding:8px 8px 8px 14px;box-shadow:0 1px 3px rgba(40,20,5,.2);font-family:"Special Elite","Courier New",monospace}
 ul.links li:nth-child(odd){transform:rotate(-.6deg)} ul.links li:nth-child(even){transform:rotate(.5deg);background:var(--tag)}
 ul.links li button{padding:7px 14px;font-size:.92rem}
-section.cardred textarea,section.cardred .grid2,section.cardred .row,section.cardred label,section.cardred .status{margin-left:22px;width:calc(100% - 22px)}
+section.cardred .grid2,section.cardred .row,section.cardred label,section.cardred .status,section.cardred input{margin-left:22px;width:calc(100% - 22px)}
 section.cardred .row{width:auto}
-section.cardred .grid2 label{margin-left:0;width:auto}
+section.cardred .grid2 label,section.cardred .grid2 input{margin-left:0;width:100%}
+.countdown-box{font-family:"Special Elite","Courier New",monospace;background:var(--tag);color:var(--tag-ink);padding:10px 14px;margin-bottom:16px;border-left:3px solid var(--red);font-size:.92rem}
 </style>
 </head>
 <body>
@@ -217,7 +213,7 @@ section.cardred .grid2 label{margin-left:0;width:auto}
 <path d="M50 18 L57 40 H80 L62 53 L69 76 L50 62 L31 76 L38 53 L20 40 H43Z" fill="none" stroke="#FFF3D0" stroke-width="1.5" opacity=".7"/></svg></div>
     <p class="kicker">The team’s holiday swap</p>
     <h1>Secret Santa</h1>
-    <p class="lede">Add your name to join. Everyone gets one teammate to gift (never themselves), and only you can see who you got.</p>
+    <p class="lede">Add your name to join (one entry per person, locked once confirmed). Everyone gets one teammate to gift (never themselves), and only you can see who you got.</p>
     <div class="meta" id="meta"></div>
   </div>
 </header>
@@ -263,7 +259,8 @@ section.cardred .grid2 label{margin-left:0;width:auto}
     <p class="note" style="text-align:center">Keep it secret. This link is only for you.</p>
   </section>
 
-  <section id="orgBox" class="cardred">
+  <!-- Step 1: Single-name sign-up (locks once confirmed) -->
+  <section id="joinBox" class="cardred">
     <span class="tape c p"></span>
     <div class="vs" style="width:92px;top:-30px;right:-26px;transform:rotate(14deg)"><svg viewBox="0 0 140 140" aria-hidden="true"><g transform="translate(70 70)">
 <g fill="#FFFDF6"><ellipse cx="0" cy="-36" rx="17" ry="38" transform="rotate(0)"/><ellipse cx="0" cy="-36" rx="17" ry="38" transform="rotate(45)"/><ellipse cx="0" cy="-36" rx="17" ry="38" transform="rotate(90)"/><ellipse cx="0" cy="-36" rx="17" ry="38" transform="rotate(135)"/><ellipse cx="0" cy="-36" rx="17" ry="38" transform="rotate(180)"/><ellipse cx="0" cy="-36" rx="17" ry="38" transform="rotate(225)"/><ellipse cx="0" cy="-36" rx="17" ry="38" transform="rotate(270)"/><ellipse cx="0" cy="-36" rx="17" ry="38" transform="rotate(315)"/></g>
@@ -271,20 +268,37 @@ section.cardred .grid2 label{margin-left:0;width:auto}
 <g fill="#C8443A" stroke="#7E2019" stroke-width="1"><path d="M0 0 C-10 -14 -9 -34 0 -44 C9 -34 10 -14 0 0Z" transform="rotate(22)"/><path d="M0 0 C-10 -14 -9 -34 0 -44 C9 -34 10 -14 0 0Z" transform="rotate(67)"/><path d="M0 0 C-10 -14 -9 -34 0 -44 C9 -34 10 -14 0 0Z" transform="rotate(112)"/><path d="M0 0 C-10 -14 -9 -34 0 -44 C9 -34 10 -14 0 0Z" transform="rotate(157)"/><path d="M0 0 C-10 -14 -9 -34 0 -44 C9 -34 10 -14 0 0Z" transform="rotate(202)"/><path d="M0 0 C-10 -14 -9 -34 0 -44 C9 -34 10 -14 0 0Z" transform="rotate(247)"/><path d="M0 0 C-10 -14 -9 -34 0 -44 C9 -34 10 -14 0 0Z" transform="rotate(292)"/><path d="M0 0 C-10 -14 -9 -34 0 -44 C9 -34 10 -14 0 0Z" transform="rotate(337)"/></g>
 <g stroke="#7E2019" stroke-width=".8" opacity=".6"><line x1="0" y1="-6" x2="0" y2="-56" transform="rotate(0)"/><line x1="0" y1="-6" x2="0" y2="-56" transform="rotate(45)"/><line x1="0" y1="-6" x2="0" y2="-56" transform="rotate(90)"/><line x1="0" y1="-6" x2="0" y2="-56" transform="rotate(135)"/><line x1="0" y1="-6" x2="0" y2="-56" transform="rotate(180)"/><line x1="0" y1="-6" x2="0" y2="-56" transform="rotate(225)"/><line x1="0" y1="-6" x2="0" y2="-56" transform="rotate(270)"/><line x1="0" y1="-6" x2="0" y2="-56" transform="rotate(315)"/></g>
 <g fill="#E2B55C" stroke="#3F5E3A" stroke-width="1.2"><circle r="5"/><circle cx="8" cy="3" r="4"/><circle cx="-7" cy="5" r="4"/><circle cx="2" cy="-8" r="4"/><circle cx="-6" cy="-5" r="3.5"/></g></g></svg></div>
-    <h2>Set up the draw</h2>
-    <label for="names">Who’s in (one name per line)</label>
-    <textarea id="names" rows="8" placeholder="Giorgia&#10;Carlos&#10;Marta"></textarea>
+    <h2>Join the swap</h2>
+    <div id="joinForm">
+      <label for="myName">Your name (one name only)</label>
+      <input id="myName" maxlength="40" placeholder="e.g. Giorgia" autocomplete="name">
+      <div class="row"><button type="button" id="joinBtn">Confirm participation</button></div>
+    </div>
+    <div class="status" id="joinStatus" role="status"></div>
+    <p class="note" id="joinNote">You can only add one name. Once confirmed, the list is locked and cannot be edited.</p>
+  </section>
+
+  <!-- Step 2: Locked participant list & timed draw -->
+  <section id="orgBox" class="cardgreen">
+    <span class="tape c g"></span>
+    <h2>Participants &amp; draw</h2>
+    <ul class="people" id="peopleList" style="margin-bottom:18px"></ul>
+    <p class="empty" id="emptyPeople" style="margin-bottom:18px">No one has confirmed yet.</p>
+
     <div class="grid2">
       <div><label for="budget">Budget</label><input id="budget" maxlength="30" value="10 €"></div>
       <div><label for="when">Exchange day</label><input id="when" maxlength="40" value="11 December"></div>
     </div>
-    <div class="row"><button type="button" id="drawBtn">Draw names</button></div>
+
+    <div class="countdown-box" id="drawGateMsg"></div>
+    <div class="row"><button type="button" id="drawBtn" disabled>Draw names</button></div>
     <div class="status" id="orgStatus" role="status"></div>
     <p class="note" id="fileWarn" hidden>You’ve opened this as a file on your computer. Links only work for others once the page is online, so upload it to a free host first.</p>
   </section>
 
-  <section id="linksBox" class="cardgreen" hidden>
-    <span class="tape c g"></span>
+  <!-- Step 3: Generated links -->
+  <section id="linksBox" class="cardred" hidden>
+    <span class="tape c"></span>
     <div class="vs" style="width:44px;bottom:-26px;right:18px;transform:rotate(-18deg)"><svg viewBox="0 0 80 160" aria-hidden="true"><defs><clipPath id="ccp"><path d="M22 150 V48 A22 22 0 0 1 66 48 V58" fill="none"/></clipPath></defs>
 <path d="M22 150 V48 A22 22 0 0 1 66 48 V58" fill="none" stroke="#FFFDF6" stroke-width="28" stroke-linecap="round"/>
 <path d="M22 150 V48 A22 22 0 0 1 66 48 V58" fill="none" stroke="#F4E9CF" stroke-width="16" stroke-linecap="round"/>
@@ -293,7 +307,6 @@ section.cardred .grid2 label{margin-left:0;width:auto}
     <h2>Send each person their link</h2>
     <p class="note" style="margin:0 0 14px">Each link shows only that person’s giftee. Send them one by one in a private message, without opening them yourself if you want to stay surprised.</p>
     <ul class="links" id="links"></ul>
-    <div class="row" style="margin-top:18px"><button type="button" class="ghost" id="redrawBtn">Start over</button></div>
   </section>
 </div>
 </div>
@@ -329,16 +342,20 @@ section.cardred .grid2 label{margin-left:0;width:auto}
 (function(){
   const $=id=>document.getElementById(id);
   const KEY="santa-scrapbook-2026";
+  // 3rd December 2026 at 17:00 Madrid time (CET = UTC+1)
+  const UNLOCK_TIME = new Date("2026-12-03T17:00:00+01:00").getTime();
+
   const enc=o=>{const s=unescape(encodeURIComponent(JSON.stringify(o)));let r="";for(let i=0;i<s.length;i++)r+=String.fromCharCode(s.charCodeAt(i)^KEY.charCodeAt(i%KEY.length));return btoa(r).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");};
   const dec=t=>{try{let b=t.replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";const s=atob(b);let r="";for(let i=0;i<s.length;i++)r+=String.fromCharCode(s.charCodeAt(i)^KEY.charCodeAt(i%KEY.length));return JSON.parse(decodeURIComponent(escape(r)));}catch(e){return null;}};
   function meta(b,w,status){const m=$("meta");m.textContent="";[["Budget",b],["Exchange",w],["Status",status]].forEach(([k,v])=>{if(!v)return;const s=document.createElement("span");const x=document.createElement("b");x.textContent=k+" ";s.append(x,document.createTextNode(v));m.append(s);});}
   const money=v=>/^\d+([.,]\d+)?$/.test((v||"").trim())?v.trim()+" €":(v||"").trim();
-  const status=(msg,kind)=>{const el=$("orgStatus");el.textContent=msg||"";el.className="status"+(kind?" "+kind:"");};
+  const setStatus=(elId,msg,kind)=>{const el=$(elId);el.textContent=msg||"";el.className="status"+(kind?" "+kind:"");};
 
   // reveal mode
   const m=location.hash.match(/^#g=(.+)$/);
   if(m){
     const d=dec(m[1]);
+    $("joinBox").hidden=true;
     $("orgBox").hidden=true;
     if(!d||!d.to){ $("revealBox").hidden=false; $("hello").textContent="This link doesn’t look right"; $("revealBtn").hidden=true; return; }
     $("revealBox").hidden=false;
@@ -349,13 +366,118 @@ section.cardred .grid2 label{margin-left:0;width:auto}
     return;
   }
 
-  // organiser mode
+  // organiser & sign-up mode
   if(location.protocol==="file:") $("fileWarn").hidden=false;
-  const store={get(){try{return JSON.parse(localStorage.getItem("ss-org")||"null");}catch(e){return null;}},set(v){try{localStorage.setItem("ss-org",JSON.stringify(v));}catch(e){}},clear(){try{localStorage.removeItem("ss-org");}catch(e){}}};
-  const saved=store.get();
-  if(saved){$("names").value=saved.names||"";$("budget").value=saved.b||"";$("when").value=saved.w||"";}
-  const refreshMeta=()=>meta(money($("budget").value),$("when").value.trim(),saved&&saved.pairs?"Names drawn":"Sign-ups open");
-  refreshMeta(); ["budget","when"].forEach(id=>$(id).addEventListener("input",refreshMeta));
+
+  const store={
+    get(){try{return JSON.parse(localStorage.getItem("ss-org-v2")||"null");}catch(e){return null;}},
+    set(v){try{localStorage.setItem("ss-org-v2",JSON.stringify(v));}catch(e){}}
+  };
+
+  let state = store.get() || {
+    participants: [],
+    confirmedName: null, // locks this visitor from adding/changing names once confirmed
+    b: "10 €",
+    w: "11 December",
+    pairs: null
+  };
+
+  $("budget").value = state.b || "10 €";
+  $("when").value = state.w || "11 December";
+
+  const refreshMeta=()=>meta(money($("budget").value),$("when").value.trim(),state.pairs?"Names drawn":"Sign-ups open");
+
+  function renderParticipants(){
+    const ul = $("peopleList");
+    ul.textContent = "";
+    const list = state.participants || [];
+    $("emptyPeople").hidden = list.length > 0;
+    list.forEach(name => {
+      const li = document.createElement("li");
+      li.textContent = name;
+      if (state.confirmedName && name.toLowerCase() === state.confirmedName.toLowerCase()) {
+        li.className = "me";
+        li.title = "Your confirmed entry";
+      }
+      ul.append(li);
+    });
+  }
+
+  function applyParticipationLock(){
+    if (state.confirmedName || state.pairs) {
+      $("myName").value = state.confirmedName || "";
+      $("myName").disabled = true;
+      $("joinBtn").disabled = true;
+      $("joinBtn").textContent = "Confirmed";
+      $("joinNote").textContent = "Your participation is confirmed and the list is locked.";
+      if (state.confirmedName) {
+        setStatus("joinStatus", `You’re in as ${state.confirmedName}. No further changes allowed.`, "ok");
+      }
+    }
+  }
+
+  // Countdown & Madrid time unlock check
+  function updateDrawGate(){
+    const now = Date.now();
+    const gateMsg = $("drawGateMsg");
+    const drawBtn = $("drawBtn");
+
+    if (state.pairs) {
+      gateMsg.textContent = "Names have been drawn and locked.";
+      drawBtn.disabled = true;
+      drawBtn.textContent = "Draw complete";
+      return;
+    }
+
+    if (now < UNLOCK_TIME) {
+      drawBtn.disabled = true;
+      const diff = UNLOCK_TIME - now;
+      const days = Math.floor(diff / 86400000);
+      const hrs = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+      gateMsg.textContent = `Draw unlocks on 3 Dec at 17:00 Madrid time (in ${days}d ${hrs}h ${mins}m ${secs}s).`;
+    } else {
+      gateMsg.textContent = "The draw is now open!";
+      drawBtn.disabled = state.participants.length < 3;
+    }
+  }
+
+  // Confirm single name handler
+  $("joinBtn").addEventListener("click", () => {
+    if (state.confirmedName || state.pairs) return;
+    const raw = $("myName").value.trim();
+    if (!raw) {
+      setStatus("joinStatus", "Please enter your name first.", "err");
+      return;
+    }
+    if (raw.includes(",") || raw.includes("\n")) {
+      setStatus("joinStatus", "Only one name is allowed.", "err");
+      return;
+    }
+    if (state.participants.some(p => p.toLowerCase() === raw.toLowerCase())) {
+      setStatus("joinStatus", "That name is already on the list.", "err");
+      return;
+    }
+    if (!confirm(`Confirm "${raw}"? Once confirmed, you cannot change or add another name.`)) {
+      return;
+    }
+
+    state.participants.push(raw);
+    state.confirmedName = raw;
+    store.set(state);
+
+    renderParticipants();
+    applyParticipationLock();
+    updateDrawGate();
+  });
+
+  ["budget","when"].forEach(id => $(id).addEventListener("input", () => {
+    state.b = money($("budget").value);
+    state.w = $("when").value.trim();
+    store.set(state);
+    refreshMeta();
+  }));
 
   const base=()=>location.href.split("#")[0];
   function shuffle(a){const r=a.slice(),x=new Uint32Array(r.length);crypto.getRandomValues(x);for(let i=r.length-1;i>0;i--){const j=x[i]%(i+1);[r[i],r[j]]=[r[j],r[i]];}return r;}
@@ -370,21 +492,47 @@ section.cardred .grid2 label{margin-left:0;width:auto}
     });
     $("linksBox").hidden=false;
   }
-  if(saved&&saved.pairs) showLinks(saved.pairs,saved.b,saved.w);
 
   $("drawBtn").addEventListener("click",()=>{
-    const seen=new Set();
-    const names=$("names").value.split(/\n|,/).map(s=>s.trim()).filter(s=>s&&!seen.has(s.toLowerCase())&&seen.add(s.toLowerCase()));
-    if(names.length<3){status("Add at least 3 names.","err");return;}
-    if(saved&&saved.pairs&&!confirm("Draw again? Links you already sent will still show the old result."))return;
-    const order=shuffle(names);const pairs=order.map((n,i)=>({from:n,to:order[(i+1)%order.length]}));
-    pairs.sort((a,b)=>a.from.localeCompare(b.from));
-    const b=money($("budget").value),w=$("when").value.trim();
-    Object.assign(window,{}); const st={names:$("names").value,b,w,pairs}; store.set(st); Object.assign(saved||{},st);
-    showLinks(pairs,b,w); meta(b,w,"Names drawn"); status(`Drawn for ${names.length} people. Nobody got themselves.`,"ok");
+    if (Date.now() < UNLOCK_TIME) {
+      setStatus("orgStatus", "The draw cannot run before 3 Dec at 17:00 Madrid time.", "err");
+      return;
+    }
+    if (state.pairs) return;
+    const names = state.participants;
+    if (names.length < 3) {
+      setStatus("orgStatus", "Need at least 3 confirmed participants to draw.", "err");
+      return;
+    }
+    const order = shuffle(names);
+    const pairs = order.map((n,i) => ({from: n, to: order[(i+1)%order.length]}));
+    pairs.sort((a,b) => a.from.localeCompare(b.from));
+
+    const b = money($("budget").value), w = $("when").value.trim();
+    state.b = b; state.w = w; state.pairs = pairs;
+    store.set(state);
+
+    $("budget").disabled = true;
+    $("when").disabled = true;
+    applyParticipationLock();
+    updateDrawGate();
+    showLinks(pairs, b, w);
+    refreshMeta();
+    setStatus("orgStatus", `Drawn for ${names.length} people. Nobody got themselves.`, "ok");
     $("linksBox").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
   });
-  $("redrawBtn").addEventListener("click",()=>{if(!confirm("Clear the draw and start over?"))return;store.clear();$("linksBox").hidden=true;$("links").textContent="";status("");refreshMeta();});
+
+  // Initial render
+  renderParticipants();
+  applyParticipationLock();
+  refreshMeta();
+  if (state.pairs) {
+    $("budget").disabled = true;
+    $("when").disabled = true;
+    showLinks(state.pairs, state.b, state.w);
+  }
+  updateDrawGate();
+  setInterval(updateDrawGate, 1000);
 })();
 </script>
 
